@@ -36,7 +36,25 @@
 
 Everything is also clickable in the side panel.
 
-## Run it
+## Download
+
+Grab the build for your platform from the
+[latest release](https://github.com/enderahmetyurt/sudoku/releases/latest):
+
+| Platform | Download |
+| --- | --- |
+| macOS (Apple Silicon) | [Sudoku-osx-apple-v0.0.1.zip](https://github.com/enderahmetyurt/sudoku/releases/download/v0.0.1/Sudoku-osx-apple-v0.0.1.zip) |
+| macOS (Intel) | [Sudoku-osx-intel-v0.0.1.zip](https://github.com/enderahmetyurt/sudoku/releases/download/v0.0.1/Sudoku-osx-intel-v0.0.1.zip) |
+| Windows (64-bit) | [Sudoku-windows-v0.0.1.zip](https://github.com/enderahmetyurt/sudoku/releases/download/v0.0.1/Sudoku-windows-v0.0.1.zip) |
+| Linux (x86_64) | [Sudoku-linux-v0.0.1.zip](https://github.com/enderahmetyurt/sudoku/releases/download/v0.0.1/Sudoku-linux-v0.0.1.zip) |
+
+Unzip and run. On Windows keep the two DLLs next to `Sudoku.exe`.
+
+The builds are not code-signed. On macOS, right-click the app and
+choose **Open** the first time. On Windows, if SmartScreen warns,
+choose **More info → Run anyway**.
+
+## Run from source
 
 1. Download Taylor **v0.5.0** for your platform from the
    [Taylor releases](https://github.com/HellRok/Taylor/releases/tag/v0.5.0)
