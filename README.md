@@ -50,9 +50,14 @@ Grab the build for your platform from the
 
 Unzip and run. On Windows keep the two DLLs next to `Sudoku.exe`.
 
-The builds are not code-signed. On macOS, right-click the app and
-choose **Open** the first time. On Windows, if SmartScreen warns,
-choose **More info → Run anyway**.
+The builds are not signed with an Apple Developer ID or notarized, so
+the first launch needs one extra step:
+
+- **macOS:** open the app once and close the warning, then go to
+  **System Settings → Privacy & Security** and click **Open Anyway**
+  next to the Sudoku message. Or, in Terminal:
+  `xattr -dr com.apple.quarantine Sudoku-apple.app`
+- **Windows:** if SmartScreen warns, choose **More info → Run anyway**.
 
 ## Run from source
 

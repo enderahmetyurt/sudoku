@@ -37,8 +37,15 @@ for arch in apple intel; do
   /usr/libexec/PlistBuddy -c "Add :CFBundleIconFile string AppIcon" "$app/Contents/Info.plist"
   /usr/libexec/PlistBuddy -c "Add :CFBundleName string Sudoku" "$app/Contents/Info.plist"
   /usr/libexec/PlistBuddy -c "Add :CFBundlePackageType string APPL" "$app/Contents/Info.plist"
+  # Re-sign the whole bundle (ad-hoc). The binary comes only linker-signed,
+  # and adding the icon/plist without sealing them makes macOS report a
+  # downloaded app as "damaged".
+  codesign --force --deep --sign - "$app"
+  codesign --verify --deep --strict "$app"
   rm "$zip"
-  (cd "$tmp" && zip -qry "$G/$zip" "Sudoku-$arch.app")
+  # ditto keeps the extended attributes that hold the signatures of the
+  # non-code files in Contents/MacOS (assets/); plain zip drops them.
+  ditto -c -k --keepParent "$app" "$G/$zip"
   rm -rf "$tmp"
 done
 
