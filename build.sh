@@ -1,6 +1,6 @@
 #!/bin/sh
 # Export desktop builds with Taylor's Docker images, then add the app icon
-# to the macOS bundles (Taylor's export has no icon option yet).
+# to the macOS bundles and the Windows .exe (Taylor's export has no icon option yet).
 set -e
 cd "$(dirname "$0")"
 G="$PWD"
@@ -12,11 +12,19 @@ for t in osx/apple osx/intel windows linux; do
     *) img=$t ;;
   esac
   echo "=== $t"
+  # Windows: compile icons/windows.rc (icon + version info) with windres and
+  # link it into the .exe by adding it to Taylor's linker flags.
+  cmd="./entrypoint.sh"
+  if [ "$t" = windows ]; then
+    cmd='x86_64-w64-mingw32-windres /app/game/icons/windows.rc -O coff -o /tmp/sudoku_res.o &&
+      sed -i "s|@ldflags = \"|@ldflags = \"/tmp/sudoku_res.o |" /app/taylor/rakelib/windows.rake &&
+      ./entrypoint.sh'
+  fi
   docker run --rm --platform linux/amd64 \
     --mount "type=bind,source=$G,target=/app/game" \
     --mount "type=bind,source=$G/exports,target=/app/game/exports" \
     --env USER_ID="$(id -u)" --env GROUP_ID="$(id -g)" --env EXPORT=$t \
-    "hellrok/taylor:$img-v0.5.0" > /dev/null
+    --entrypoint sh "hellrok/taylor:$img-v0.5.0" -c "$cmd" > /dev/null
 done
 
 for arch in apple intel; do
