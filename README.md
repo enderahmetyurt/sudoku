@@ -74,3 +74,7 @@ assets/icon.png     window icon loaded at runtime (Windows, Linux)
 icons/              logo source, .icns, .ico and Windows resource file
 build.sh            desktop export script
 ```
+
+## License
+
+[MIT](LICENSE). Taylor itself is also MIT licensed.
