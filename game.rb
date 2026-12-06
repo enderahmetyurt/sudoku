@@ -5,6 +5,14 @@ $: << './vendor'
 WIDTH = 984
 HEIGHT = 640
 Window.open(width: WIDTH, height: HEIGHT, title: "Sudoku")
+# Window/taskbar icon (Windows, Linux). macOS uses the .app bundle icon instead.
+unless Taylor::Platform.osx?
+  begin
+    Window.icon = Image.new("./assets/icon.png")
+  rescue StandardError => e
+    puts "Window icon not set: #{e.message}"
+  end
+end
 Window.target_frame_rate = Monitor.current.refresh_rate
 
 srand(Time.now.to_i) rescue nil
